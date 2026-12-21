@@ -50,7 +50,7 @@ BuildRequires:	ffmpeg-devel
 BuildRequires:	gettext
 BuildRequires:	boost-devel
 BuildRequires:	cmake(bcmatroska2)
-BuildRequires:	cmake(bzrtp)
+BuildRequires:	cmake(BZRTP)
 BuildRequires:	cmake(ortp) >= 0.24.0
 BuildRequires:	cmake(pulseaudio)
 BuildRequires:	cmake(Qt6Core)
