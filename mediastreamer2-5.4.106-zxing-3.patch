@@ -1,0 +1,35 @@
+--- a/src/videofilters/zxing_qrcode.cpp
++++ b/src/videofilters/zxing_qrcode.cpp
+@@ -74,7 +74,7 @@
+ 	qrc->searchQRCode = TRUE;
+ 	qrc->decoderRect.h = 0;
+ 	qrc->decoderRect.w = 0;
+-	qrc->image = ImageView(NULL, 0, 0, ImageFormat::None);
++	qrc->image = ImageView();
+ 	qrc->search_status.last_qrcode_found_time_s = ms_time(NULL) - (time_t)TIMER_DELAY_S;
+ 	qrc->search_status.enable_timer = TRUE;
+ 	f->data = qrc;
+@@ -123,11 +123,11 @@
+ 
+ static void read_qrcode(MSFilter *f) {
+ 	QRCodeReaderStruct *qrc = (QRCodeReaderStruct *)f->data;
+-	if (qrc->image.data(0, 0)) {
+-		DecodeHints hints;
++	if (qrc->image.data()) {
++		ReaderOptions hints;
+ 		hints.setFormats(BarcodeFormat::QRCode); // Search optimization : Only QRCode symbols are used.
+ 		hints.setReturnErrors(true);
+-		Results results = ReadBarcodes(qrc->image, hints);
++		Barcodes results = ReadBarcodes(qrc->image, hints);
+ 		for (size_t i = 0; i < results.size(); ++i) {
+ 			if (! results[i].isValid())
+ 				ms_warning("[MSQRCodeReader] Cannot decode QRCode : %s", results[i].text().c_str());
+@@ -161,7 +161,7 @@
+ 				qrc->image =
+ 				    qrc->image.cropped(qrc->decoderRect.x, qrc->decoderRect.y, qrc->decoderRect.w, qrc->decoderRect.h);
+ 			read_qrcode(f);
+-			qrc->image = ImageView(NULL, 0, 0, ImageFormat::None); // Reset
++			qrc->image = ImageView(); // Reset
+ 		}
+ 		ms_queue_put(f->outputs[0], m);
+ 	}
